@@ -26,7 +26,6 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/chest_transporter.accesswidener')
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
@@ -74,7 +73,8 @@ loom {
             source sourceSets.selftest
             vmArg '-Dchest_transporter.scene=net'
             // the test server makes "Dev" an operator (NeoForge dev clients are "Dev" already)
-            programArgs '--quickPlayMultiplayer', 'localhost:25565', '--username', 'Dev'
+            vmArg "-Dnettest.port=${project.findProperty('net_port') ?: 25565}"
+            programArgs '--quickPlayMultiplayer', "localhost:${project.findProperty('net_port') ?: 25565}", '--username', 'Dev'
             runDir('run')
         }
     }

@@ -17,7 +17,9 @@ rm -f $LOADER/run/config/chest_transporter-*.toml
 mkdir -p $LOADER/run-net/config && echo "eula=true" > $LOADER/run-net/eula.txt
 # only diamond trucks take spawners on this server, the scene checks the refusal
 printf '[pickup]\n\tspawnerTiers = ["diamond"]\n' > $LOADER/run-net/config/chest_transporter-server.toml
-printf 'online-mode=false\nspawn-protection=0\ndifficulty=peaceful\n' > $LOADER/run-net/server.properties
+# PORT: another one when other test servers run on this machine
+PORT=${PORT:-25565}
+printf 'online-mode=false\nspawn-protection=0\ndifficulty=peaceful\nserver-port=%s\n' "$PORT" > $LOADER/run-net/server.properties
 # The offline UUID of "Dev"
 uuid=$(python3 -c 'import hashlib,uuid;h=bytearray(hashlib.md5(b"OfflinePlayer:Dev").digest());h[6]=h[6]&0x0f|0x30;h[8]=h[8]&0x3f|0x80;print(uuid.UUID(bytes=bytes(h)))')
 echo "[{\"uuid\":\"$uuid\",\"name\":\"Dev\",\"level\":4,\"bypassesPlayerLimit\":false}]" > $LOADER/run-net/ops.json
@@ -26,7 +28,7 @@ echo "[{\"uuid\":\"$uuid\",\"name\":\"Dev\",\"level\":4,\"bypassesPlayerLimit\":
 ./gradlew :$LOADER:runNetServer --console=plain "$@" > build-netserver.log 2>&1 &
 i=0
 until grep -qE 'Done \(|Minecraft Crash Report|crash report has been saved|BUILD FAILED' build-netserver.log 2>/dev/null || [ $i -gt 300 ]; do sleep 2; i=$((i+1)); done
-perl -e 'alarm 600; exec @ARGV' ./gradlew :$LOADER:runNetClient --console=plain "$@" > build-netclient.log 2>&1
+perl -e 'alarm 600; exec @ARGV' ./gradlew :$LOADER:runNetClient -Pnet_port="$PORT" --console=plain "$@" > build-netclient.log 2>&1
 pkill -f "$PROC" 2>/dev/null; sleep 3; pkill -9 -f "$PROC" 2>/dev/null
 wait 2>/dev/null
 grep -E '\[scene\] (CHECK|DONE)' build-netclient.log | sed -E 's/^.*\[scene\] //'

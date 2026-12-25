@@ -17,10 +17,10 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.InteractionHand;
@@ -123,8 +123,8 @@ public final class Transport {
     }
     level.removeBlock(pos, false);
     level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
-    SoundType sound = state.getSoundType();
-    level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2, sound.getPitch() * 0.8f);
+    BlockSoundSet sounds = state.getSounds(level);
+    sounds.breakSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, (sounds.volume() + 1) / 2, sounds.pitch() * 0.8f));
     closeStaleMenus(level);
     return new Result(new CarriedBlock(carriedState, data), Component.empty());
   }
@@ -176,8 +176,8 @@ public final class Transport {
     BlockState placed = level.getBlockState(pos);
     level.sendBlockUpdated(pos, placed, placed, Block.UPDATE_ALL);
     level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
-    SoundType sound = placed.getSoundType();
-    level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2, sound.getPitch() * 0.8f);
+    BlockSoundSet sounds = placed.getSounds(level);
+    sounds.placeSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, (sounds.volume() + 1) / 2, sounds.pitch() * 0.8f));
     return Optional.empty();
   }
 

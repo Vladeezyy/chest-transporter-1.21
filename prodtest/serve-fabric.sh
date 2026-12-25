@@ -7,7 +7,7 @@ rm -f build-prodfabric.log
 i=0
 until grep -qE 'Done \(|crash report has been saved|Minecraft Crash Report|Failed to start|BUILD FAILED|Incompatible mods' build-prodfabric.log 2>/dev/null || [ $i -gt 150 ]; do sleep 2; i=$((i+1)); done
 sleep 3
-pkill -f 'fabric.addMods=.*chest-transporter-1.21' 2>/dev/null; sleep 3; pkill -9 -f 'fabric.addMods=.*chest-transporter-1.21' 2>/dev/null
+pkill -f "fabric.addMods=.*$(basename "$PWD")" 2>/dev/null; sleep 3; pkill -9 -f "fabric.addMods=.*$(basename "$PWD")" 2>/dev/null
 wait 2>/dev/null
 grep -E 'Loading [0-9]+ mods|chest_transporter|Done \(|crash report|Failed to start|Incompatible mods' build-prodfabric.log | head -8 | cut -c1-200
 # the script stops the server after "Done": Gradle then reports exit value 143, which is not a failure

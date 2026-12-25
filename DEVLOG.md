@@ -74,3 +74,12 @@ Every test below runs on both loaders (`LOADER=fabric tools/…`), with the same
 
 Before the optimizations (inventory scan every tick, 54 quads, new item stack per frame) the same scene ran at 149 FPS
 against a chest-only baseline of 213 FPS.
+
+## Minecraft 26.4 (branch `mc/26.4`, 2026-12-25)
+
+Built against 26.4.1: NeoForge 26.4.1.5-beta, Fabric API 0.170.1 / Loader 0.20.1; the jars take 26.4 and 26.4.1.
+- Special model renderers are entries of a client registry; the Fabric access widener (it opened the old id mapper) is gone.
+- Break and place sounds come from the `block_sound_set` registry; the carried block travels with vanilla's
+  `BLOCK_STATE_REGISTRY_STREAM_CODEC`.
+- `tools/nettest.sh`: `PORT=25642` for another port than 25565.
+- Self-test 26/26, client scene 9/9, net test 10/10, stress scene 11/11 on both loaders; self-test on NeoForge 26.4.0.34-beta.

@@ -1,12 +1,12 @@
 <div align="center">
 
-# Chest Transporter — NeoForge & Fabric 1.21.1
+# Chest Transporter — NeoForge & Fabric 1.21.1 · 26.4
 
 **A hand truck that picks up chests, barrels and spawners with everything inside and puts them down somewhere else.**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-3c8527)](https://www.minecraft.net)
-[![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1.197%2B-e0682b)](https://neoforged.net)
-[![Fabric](https://img.shields.io/badge/Fabric-0.16.14%2B-dbd0b4)](https://fabricmc.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%2026.4-3c8527)](https://www.minecraft.net)
+[![NeoForge](https://img.shields.io/badge/NeoForge-21.1.197%2B%20%7C%2026.4-e0682b)](https://neoforged.net)
+[![Fabric](https://img.shields.io/badge/Fabric-0.16.14%2B%20%7C%200.20.1%2B-dbd0b4)](https://fabricmc.net)
 [![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue)](LICENSE)
 
 <img src="docs/images/ground_frames.jpg" width="49%" alt="Hand trucks of every tier with a chest, a barrel and a spawner">
@@ -23,6 +23,8 @@
 
 | Version | Minecraft | Loader | Java |
 | --- | --- | --- | --- |
+| 1.0.1+26.4.1 | 26.4, 26.4.1 | NeoForge 26.4.0.34-beta or newer | 25 |
+| 1.0.1+26.4.1 | 26.4, 26.4.1 | Fabric Loader 0.20.1 or newer + Fabric API | 25 |
 | 1.0.1+1.21.1 | 1.21.1 | NeoForge 21.1.197 or newer | 21 |
 | 1.0.1+1.21.1 | 1.21.1 | Fabric Loader 0.16.14 or newer + [Fabric API](https://modrinth.com/mod/fabric-api) | 21 |
 | 1.0.0+1.21.1 | 1.21.1 | NeoForge 21.1.197 or newer (first release) | 21 |
@@ -86,6 +88,8 @@ was built and tested: [DEVLOG.md](DEVLOG.md).
 
 | Версия | Minecraft | Загрузчик | Java |
 | --- | --- | --- | --- |
+| 1.0.1+26.4.1 | 26.4, 26.4.1 | NeoForge 26.4.0.34-beta или новее | 25 |
+| 1.0.1+26.4.1 | 26.4, 26.4.1 | Fabric Loader 0.20.1 или новее + Fabric API | 25 |
 | 1.0.1+1.21.1 | 1.21.1 | NeoForge 21.1.197 или новее | 21 |
 | 1.0.1+1.21.1 | 1.21.1 | Fabric Loader 0.16.14 или новее + [Fabric API](https://modrinth.com/mod/fabric-api) | 21 |
 | 1.0.0+1.21.1 | 1.21.1 | NeoForge 21.1.197 или новее (первый релиз) | 21 |

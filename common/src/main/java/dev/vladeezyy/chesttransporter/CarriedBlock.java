@@ -2,8 +2,8 @@ package dev.vladeezyy.chesttransporter;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.block.Block;
@@ -20,8 +20,8 @@ public record CarriedBlock(BlockState state, CompoundTag data) {
   ).apply(instance, CarriedBlock::new));
 
   /** Same limit as the vanilla NBT reader of the network (2 MiB), a truck over it is refused when picking up */
-  public static final StreamCodec<ByteBuf, CarriedBlock> STREAM_CODEC = StreamCodec.composite(
-    ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), CarriedBlock::state,
+  public static final StreamCodec<RegistryFriendlyByteBuf, CarriedBlock> STREAM_CODEC = StreamCodec.composite(
+    Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, CarriedBlock::state,
     ByteBufCodecs.COMPOUND_TAG, CarriedBlock::data,
     CarriedBlock::new);
 

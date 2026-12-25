@@ -179,7 +179,7 @@ public final class ClientScene {
     }
 
     @Override
-    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor g) {
       g.fill(0, 0, width, height, 0xFF1F1520);
       float s = Math.min(width, height) / 16f * 0.85f;
       g.pose().pushMatrix();

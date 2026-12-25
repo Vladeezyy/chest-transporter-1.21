@@ -86,8 +86,8 @@ public final class NetScene {
     if (!joining && mc.gui.screen() instanceof TitleScreen && mc.gui.overlay() == null) {
       joining = true;
       net.minecraft.client.gui.screens.ConnectScreen.startConnecting(mc.gui.screen(), mc,
-        net.minecraft.client.multiplayer.resolver.ServerAddress.parseString("localhost:25565"),
-        new net.minecraft.client.multiplayer.ServerData("Test server", "localhost:25565", net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null);
+        net.minecraft.client.multiplayer.resolver.ServerAddress.parseString("localhost:" + System.getProperty("nettest.port", "25565")),
+        new net.minecraft.client.multiplayer.ServerData("Test server", "localhost:" + System.getProperty("nettest.port", "25565"), net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null);
       return;
     }
     // kicked or the server went away: fail and quit instead of waiting on the screen until the script's timeout
